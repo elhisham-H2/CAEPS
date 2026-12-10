@@ -1,4 +1,5 @@
 using CAEPS.Data;
+using CAEPS.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<CAEPSDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
         ?? "Data Source=caeps.db"));
+
+builder.Services.AddScoped<CAEPSPolicyService>();
 
 var app = builder.Build();
 
